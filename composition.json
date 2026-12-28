@@ -73,7 +73,12 @@
       "id": "scene-catalog",
       "consumer": "catgirls-studio",
       "manifest": "SDKs/CatgirlEngine/catalogs/2.5.2/manifest.json",
-      "sha256": "dfe315916fba1ba9c4d15bda56ee8bd3325d5a1d324abaa8ac691f0a96389ee4"
+      "sha256": "dfe315916fba1ba9c4d15bda56ee8bd3325d5a1d324abaa8ac691f0a96389ee4",
+      "consumerInputs": {
+        "catalog.json": "data/scenes/2.5/catalog.json",
+        "outfits.json": "data/scenes/2.5/outfits.json",
+        "prefabs.json": "data/scenes/2.5/prefabs.json"
+      }
     },
     {
       "id": "engine-sdk",
