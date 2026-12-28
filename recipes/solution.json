@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "name": "CatgirlsWorkspace",
+  "configurations": ["Release"],
+  "baseline": {
+    "member": "catgirls-calibrator",
+    "source": "config/baseline.json",
+    "root": "SDKs/PixieEngine",
+    "requiredFiles": ["lib/cmake/PixieEngine/PixieEngineConfig.cmake"]
+  },
+  "catalogDigests": [
+    { "manifest": "SDKs/CatgirlEngine/catalogs/2.5.2/manifest.json", "key": "graphSha256", "file": "SDKs/CatgirlEngine/catalogs/2.5.2/graph.json" }
+  ],
+  "requiredFiles": [
+    "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
+    "SDKs/CatgirlEngine/0.2.0.0/bin/CatgirlEngine.dll",
+    "SDKs/CatgirlEngine/0.2.0.0/lib/cmake/CatgirlEngine/CatgirlEngineConfig.cmake",
+    "SDKs/CatgirlEngine/catalogs/2.5.2/manifest.json",
+    "SDKs/CatgirlEngine/catalogs/2.5.2/graph.json"
+  ],
+  "managed": [
+    { "member": "catgirls-studio", "folder": "Studio", "source": "CatgirlsStudio.slnx" }
+  ],
+  "native": [
+    {
+      "member": "catgirls-engine", "folder": "CMake", "primary": "CatgirlEngine",
+      "declarations": { "CMakeLists.txt": ["CatgirlEngine"] },
+      "options": { "BUILD_TESTING": "OFF", "CMAKE_CONFIGURATION_TYPES": "Release" }
+    },
+    {
+      "member": "catgirls-cli", "folder": "CMake", "primary": "catgirl-scene25",
+      "declarations": { "CMakeLists.txt": ["catgirl-scene25"] },
+      "options": {
+        "CMAKE_CONFIGURATION_TYPES": "Release",
+        "CATGIRLCLI_ENGINE_SDK_VERSION": "0.2.0.0",
+        "CatgirlEngine_ROOT": "@workspace/SDKs/CatgirlEngine/0.2.0.0"
+      }
+    },
+    {
+      "member": "catgirls-calibrator", "folder": "CMake", "primary": "CatgirlsCalibrator",
+      "requires": "catgirls-cli",
+      "declarations": { "CMakeLists.txt": ["CatgirlsCalibrator", "catgirl-scene25"] },
+      "companions": ["catgirl-scene25"],
+      "options": {
+        "BUILD_TESTING": "OFF", "CMAKE_CONFIGURATION_TYPES": "Release",
+        "PIXIE_ENGINE_MODE": "PACKAGE", "PIXIE_SDK_PROFILE": "@baseline/profile",
+        "PIXIE_SDK_ROOT": "@baseline/root",
+        "CATGIRL_ENGINE_SDK_ROOT": "@workspace/SDKs/CatgirlEngine/0.2.0.0",
+        "CATGIRL_CALIBRATOR_ENGINE_SDK_VERSION": "0.2.0.0",
+        "CATGIRL_SCENE_CLI": "@build/catgirls-cli/bin/Release/catgirl-scene25.exe"
+      }
+    }
+  ]
+}

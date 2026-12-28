@@ -1,0 +1,33 @@
+{
+  "displayName": "CatgirlsWorkspace",
+  "governance": {
+    "authority": {
+      "evidence": "Evidence/README.md",
+      "instructions": "AGENTS.md",
+      "solution": "CatgirlsWorkspace.slnx"
+    }
+  },
+  "id": "catgirls-workspace",
+  "members": [
+    {
+      "profileId": "catgirls-cli",
+      "remoteName": "origin"
+    },
+    {
+      "profileId": "catgirls-engine",
+      "remoteName": "origin"
+    },
+    {
+      "profileId": "catgirls-calibrator",
+      "remoteName": "origin"
+    },
+    {
+      "profileId": "catgirls-studio",
+      "remoteName": "origin"
+    }
+  ],
+  "platformVersion": "0.17.0.0",
+  "profileRevision": "9",
+  "revision": "12",
+  "schemaVersion": 1
+}

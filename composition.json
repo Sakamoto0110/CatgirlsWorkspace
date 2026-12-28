@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "workplaceSha256": "4cd9b6dda93b0ad146757ae4422f8c8646383172c491bec0317ad0e8404f9f8a",
+  "recipeSha256": "94e87f369f605d88eb90352e1ff2a817e44cca0bb42dba74c0b84f61efcf8c21",
+  "sources": [
+    {
+      "id": "catgirls-cli",
+      "folder": "CatgirlsCLI",
+      "repository": "https://github.com/Sakamoto0110/CatgirlsCLI.git",
+      "commit": "3a299ce8a5c3fe324453f2203f81e44625178886"
+    },
+    {
+      "id": "catgirls-engine",
+      "folder": "CatgirlsEngine",
+      "repository": "https://github.com/Sakamoto0110/CatgirlsEngine.git",
+      "commit": "0ec8c606d2a2a0fb92b4391e6f780957f1ac299b"
+    },
+    {
+      "id": "catgirls-calibrator",
+      "folder": "CatgirlsCalibrator",
+      "repository": "https://github.com/Sakamoto0110/CatgirlsCalibrator.git",
+      "commit": "ea6b67927c0de832bec5f0a664e37f3070456eda"
+    },
+    {
+      "id": "catgirls-studio",
+      "folder": "CatgirlsStudio",
+      "repository": "https://github.com/Sakamoto0110/CatgirlsStudio.git",
+      "commit": "650eef909bbe107ea91e5e812a4309c7f32bbe51"
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "build",
+      "requires": "catgirls-engine",
+      "consumer": "catgirls-cli"
+    },
+    {
+      "kind": "build",
+      "requires": "catgirls-engine",
+      "consumer": "catgirls-calibrator"
+    },
+    {
+      "kind": "build",
+      "requires": "catgirls-cli",
+      "consumer": "catgirls-calibrator"
+    },
+    {
+      "kind": "build",
+      "requires": "catgirls-engine",
+      "consumer": "catgirls-studio"
+    }
+  ],
+  "packages": [
+    {
+      "id": "graph-engine",
+      "consumer": "catgirls-cli",
+      "manifest": "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
+      "sha256": "e713f910c4761525fcf8f4e792416487ec252b0d75c307f821aad1d6310d07ed"
+    },
+    {
+      "id": "graph-engine",
+      "consumer": "catgirls-calibrator",
+      "manifest": "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
+      "sha256": "e713f910c4761525fcf8f4e792416487ec252b0d75c307f821aad1d6310d07ed"
+    },
+    {
+      "id": "graph-engine",
+      "consumer": "catgirls-studio",
+      "manifest": "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
+      "sha256": "e713f910c4761525fcf8f4e792416487ec252b0d75c307f821aad1d6310d07ed"
+    },
+    {
+      "id": "scene-catalog",
+      "consumer": "catgirls-studio",
+      "manifest": "SDKs/CatgirlEngine/catalogs/2.5.2/manifest.json",
+      "sha256": "dfe315916fba1ba9c4d15bda56ee8bd3325d5a1d324abaa8ac691f0a96389ee4"
+    },
+    {
+      "id": "engine-sdk",
+      "consumer": "catgirls-calibrator",
+      "manifest": "SDKs/PixieEngine/0.6.0.0/4b08aa27-8388b311/sdk.json",
+      "selector": "config/baseline.json",
+      "sha256": "8388b31122f193f7ddd7cf716b31967e5039987e8556f07f5fa52cacb2506bb5"
+    }
+  ]
+}
