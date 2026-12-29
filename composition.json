@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "workplaceSha256": "4cd9b6dda93b0ad146757ae4422f8c8646383172c491bec0317ad0e8404f9f8a",
   "recipeSha256": "94e87f369f605d88eb90352e1ff2a817e44cca0bb42dba74c0b84f61efcf8c21",
   "sources": [
@@ -87,5 +87,6 @@
       "selector": "config/baseline.json",
       "sha256": "8388b31122f193f7ddd7cf716b31967e5039987e8556f07f5fa52cacb2506bb5"
     }
-  ]
+  ],
+  "layout": "workspace-root"
 }
