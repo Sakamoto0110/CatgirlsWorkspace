@@ -1,0 +1,44 @@
+{
+  "tracking": {
+    "version": 1,
+    "foundation": true,
+    "documents": [
+      {
+        "path": "Docs/ROADMAP.md",
+        "kind": "roadmap"
+      },
+      {
+        "path": "Docs/TODO.md",
+        "kind": "todo"
+      },
+      {
+        "path": "Docs/FINDINGS.md",
+        "kind": "findings"
+      },
+      {
+        "path": "Docs/ISSUES.md",
+        "kind": "issues"
+      },
+      {
+        "path": "Docs/VALIDATION_REQUIREMENTS.md",
+        "kind": "requirements"
+      },
+      {
+        "path": "Docs/VALIDATIONS.md",
+        "kind": "validations"
+      },
+      {
+        "path": "Docs/CHANGELOG.md",
+        "kind": "changelog"
+      },
+      {
+        "path": "Docs/HISTORY.md",
+        "kind": "history"
+      }
+    ]
+  },
+  "scopeId": "catgirls-workspace",
+  "requiredDocuments": [
+    "README.md"
+  ]
+}

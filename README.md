@@ -39,3 +39,27 @@ of sdkId>-<first eight characters of catalogSha256>. The native Calibrator
 requires the CLI target first. Open CatgirlsWorkspace.slnx or its .slnf
 beside the generated native projects. Historical evidence folders are
 unnecessary for this integration.
+
+## Investigate a difference across projects
+
+**Document ID:** CGW-DOCS-README
+**Lifecycle:** current
+**Authority role:** non-normative
+**Indexing:** include
+
+Start with the [source and package selection](composition.json). Reproduce a
+difference with the same graph, request and selection on both sides. If only
+one program is involved, keep the report with that project. Use these
+registers for a disagreement between consumers or a change to a shared contract.
+
+| Question | Workspace records |
+| --- | --- |
+| What are we trying to achieve and who needs to act? | [Roadmap](Docs/ROADMAP.md) and [tasks](Docs/TODO.md) |
+| What looks suspicious, and what has been confirmed? | [Findings](Docs/FINDINGS.md) and [issues](Docs/ISSUES.md) |
+| What would prove it, and what did we observe? | [Acceptance criteria](Docs/VALIDATION_REQUIREMENTS.md) and [validation runs](Docs/VALIDATIONS.md) |
+| What changed for consumers, and why? | [Changelog](Docs/CHANGELOG.md) and [technical history](Docs/HISTORY.md) |
+
+The [tracking selection](Docs/tracking.json) covers the eight registers.
+Member links resolve locally after the four checkouts are available.
+The [member guide](Docs/CHANGELOG.md#choose-the-record-owner) connects each symptom
+to its owning repository.

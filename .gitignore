@@ -8,3 +8,14 @@
 !/recipes/
 /recipes/*
 !/recipes/solution.json
+!/Docs/
+/Docs/*
+!/Docs/CHANGELOG.md
+!/Docs/FINDINGS.md
+!/Docs/HISTORY.md
+!/Docs/ISSUES.md
+!/Docs/ROADMAP.md
+!/Docs/TODO.md
+!/Docs/VALIDATIONS.md
+!/Docs/VALIDATION_REQUIREMENTS.md
+!/Docs/tracking.json
