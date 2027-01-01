@@ -1,5 +1,7 @@
 # Catgirls Workspace
 
+[Open the maintainer guide (PDF, 5 pages)](https://github.com/Sakamoto0110/CatgirlsWorkspace/blob/docs-pdf/Catgirls-Maintainer-Guide.pdf)
+
 Catgirls helps illustrators and game developers design an original adult
 human or feline character and reuse that design across portraits, wallpapers,
 mascots and game art. A creator can keep a face, body and outfit, try a new
