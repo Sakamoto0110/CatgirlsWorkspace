@@ -1,14 +1,108 @@
-# Independent workspace
+# Catgirls Workspace
 
-Clone this repository directly into the desired workspace directory.
-The root records the integration. Each member keeps its own repository and
-origin. Only workplace.json declares membership. The exact source commits,
-package manifests and digests are in composition.json.
+Catgirls helps illustrators and game developers design an original adult
+human or feline character and reuse that design across portraits, wallpapers,
+mascots and game art. A creator can keep a face, body and outfit, try a new
+pose or expression, and inspect the exact English prompt before copying it or
+requesting an image. The Windows editor uses Brazilian Portuguese.
+
+The long-term goal is a recognizable character across a set of images.
+Today, Studio can restore a saved setup. Recognizing the same person in
+different generated images still requires visual review. See the
+[product brief](CatgirlsStudio/PRODUCT.md) and the
+[current priorities and open decisions](Docs/ROADMAP.md#product-direction).
+
+**Taking over maintenance?** Start with the [repository map](#repository-map).
+On a new machine, [prepare the workspace](#prepare-a-fresh-clone). Then
+[try a character edit](#try-a-character-edit) and
+[replay a scene decision](#replay-a-scene-decision) offline. Read
+[what to preserve](#what-to-preserve) before replacing an installation.
+
+## Repository map
+
+The root repository selects four independent Git repositories. It contains
+the integration recipe and shared records. [workplace.json](workplace.json)
+declares membership. [composition.json](composition.json) pins commits and
+package digests. [The solution recipe](recipes/solution.json) sets the native
+targets, managed solution and dependencies. Links into member folders work
+after those checkouts are present.
+
+| Where to start | What it owns | Example question |
+| --- | --- | --- |
+| [CatgirlsStudio](CatgirlsStudio/README.md) · C# / .NET 10 / WPF | Character sheet, outfit composition, editable prompts, batches and local gallery | Why did a favorite restore a different outfit? |
+| [CatgirlsEngine](CatgirlsEngine/README.md) · C++ | Native CatgirlEngine library, catalog rules, scene validation, search and scoring through the [public C API](CatgirlsEngine/include/CatgirlEngine/CatgirlEngine.h) | Is a choice impossible, or just less likely? |
+| [CatgirlsCLI](CatgirlsCLI/README.md) · C++ | The `catgirl-scene25` executable translates files and commands into calls to that library and returns JSON | Can I reproduce a decision without the desktop? |
+| [CatgirlsCalibrator](CatgirlsCalibrator/README.md) · C++ / PixieEngine | 3D inspection of the catalog graph, source tracing, configuration counts and preference review | Which rule or connection explains the result? |
+
+Studio and the two diagnostic tools use the Engine SDK. An ordinary Studio
+session runs without the CLI or Calibrator. PixieEngine draws Calibrator's
+3D view. Only Studio talks to the image provider. Older records call
+Calibrator "Explorer". The SDK name **CatgirlEngine** is singular.
+
+### How a choice reaches an image
+
+1. **Select.** Studio opens Iris in v2.75. Presentation, species and the
+   wardrobe pool answer different questions. For instance, choosing **All**
+   under **Roupa** expands the available garments while keeping Iris's face
+   and body. [CatalogExpansion](CatgirlsStudio/src/CatgirlsStudio.Core/CatalogExpansion.cs)
+   assembles the profile. [Workbench](CatgirlsStudio/src/CatgirlsStudio.App/Workbench.cs)
+   keeps the selected IDs, locks and manual text.
+2. **Compose.** [OutfitEngine](CatgirlsStudio/src/CatgirlsStudio.Core/OutfitEngine.cs)
+   resolves layers and applicable garment properties.
+   [PromptEngine](CatgirlsStudio/src/CatgirlsStudio.Core/PromptEngine.cs)
+   combines them with the character, pose, setting and framing. A hidden
+   garment property can remain saved without appearing in the prompt.
+3. **Review.** Copying the prompt works locally. Field edits preserve a
+   hand-edited prompt and display a warning. **Voltar ao gerado** rebuilds
+   it. Save a favorite before switching catalogs. A successful switch keeps
+   compatible IDs and locks, rebuilds the prompt and clears the manual edit.
+   A failed load leaves the previous sheet usable.
+4. **Generate and revisit.** An explicit live request sends the prompt and
+   any selected source image to OpenAI and can incur a charge.
+   [Generation](CatgirlsStudio/src/CatgirlsStudio.App/Studio/Generation.cs)
+   runs the job. [ImageStore](CatgirlsStudio/src/CatgirlsStudio.App/Studio/ImageStore.cs)
+   saves a PNG with JSON metadata so the user can reopen the selection,
+   inspect the submitted text and trace edits to their source.
+   Real-ESRGAN can upscale a copy locally.
+
+### Which version controls a result?
+
+| Layer | Selected baseline | Consequence for maintenance |
+| --- | --- | --- |
+| [Studio workbench](CatgirlsStudio/docs/catalog.md#runtime-catalog-selection) | v1, v2, v2.5 and v2.75 under `data/catalogs` | Restore the profile before resolving option IDs. The v2.75 choices extend the v2.5 base. |
+| [Scene dataset](CatgirlsEngine/packaging/README.md#catalog-252) | Catalog 2.5.2, built from frozen scene inputs including Studio's `data/scenes/2.5` | Compare `catalogRef`, source digests and the graph digest. Adding a workbench option gives it no new graph edges. |
+| [Scoring](CatgirlsStudio/docs/weighted-scenes.md#workbench-checkpoint) | Optional v4 table of 2,394 general ratings for v2.5 and v2.75 | The workbench rolls sequentially. A seeded scene request ranks explicit alternatives. The two procedures can yield different results. |
+| [Native packages](composition.json) | CatgirlEngine 0.2.0.0, ABI 1. Calibrator also uses PixieEngine 0.6.0.0 | Check the loaded DLL and SDK identity. Two builds can carry the same version string. |
+
+## Check an existing workspace
+
+From the root, inspect the selected commits and local work before changing
+branches. Run `git worktree list` in the repository you intend to edit and
+use the checkout registered for that branch. A clean root can contain a
+member with unfinished changes.
+
+```powershell
+$plan = Get-Content -Raw ./composition.json | ConvertFrom-Json
+git status --short --branch
+foreach ($member in $plan.sources) {
+    "$($member.folder) expects $($member.commit)"
+    if (Test-Path (Join-Path $member.folder '.git')) {
+        git -C $member.folder rev-parse HEAD
+        git -C $member.folder status --short --branch
+    } else { 'Missing checkout' }
+}
+```
+
+Use the selected revisions for comparisons. If another checkout has work in
+progress, leave it intact and reproduce in a separate clean workspace.
+The bootstrap checks the committed root files and requires clean members.
 
 ## Prepare a fresh clone
 
-Use Windows, PowerShell 7.5+, Git, Visual Studio 2026 with MSBuild and the x64
-C++ and CMake components, CMake 4.2+, Python 3 and the required .NET SDK.
+Clone this repository directly into the desired workspace directory.
+Use Windows x64, PowerShell 7.5+, Git, Visual Studio 2026 with MSBuild and the
+x64 C++ and CMake components, CMake 4.2+, Python 3.11+ for the replay below
+and the .NET 10 SDK. Calibrator's interactive view requires OpenGL 4.5.
 Review the root commit and Bootstrap.ps1 before running it. No VAW installation
 is required. On an installed workspace use the VAW composition command.
 
@@ -32,13 +126,116 @@ excluded files. Preparation does not authorize builds or publication.
 Build actions require separate authorization, a saved build recipe and
 an absolute CompositionBuildRoot under an approved output root.
 
-Provide CatgirlEngine 0.2.0.0 and its 2.5.2 catalog under SDKs/CatgirlEngine.
-The Calibrator selects the public SDK by config/baseline.json in its own
-checkout. Place it under SDKs/PixieEngine/<version>/<first eight characters
-of sdkId>-<first eight characters of catalogSha256>. The native Calibrator
-requires the CLI target first. Open CatgirlsWorkspace.slnx or its .slnf
-beside the generated native projects. Historical evidence folders are
-unnecessary for this integration.
+Provision the exact files listed in the composition before previewing.
+
+- Place the Engine SDK in `SDKs/CatgirlEngine/0.2.0.0` and the dataset
+  in `SDKs/CatgirlEngine/catalogs/2.5.2`.
+- [Calibrator's baseline](CatgirlsCalibrator/config/baseline.json) selects
+  `SDKs/PixieEngine/0.6.0.0/4b08aa27-8388b311`. The folder suffix uses the
+  first eight characters of the SDK ID and the catalog SHA-256.
+- Build the CLI target before Calibrator. Open `CatgirlsWorkspace.slnx`
+  or its `.slnf` beside the generated native projects. Historical evidence
+  folders are unnecessary for this integration.
+
+**If catalog packaging cannot find a file**, check the source layout first.
+The selected [packager](CatgirlsEngine/packaging/package_catalog.py) looks
+for all four Studio files directly under `data`. Studio keeps `scene25.json`
+there and the other three in `data/scenes/2.5`. Use the provisioned package
+for onboarding. Before regenerating it, reconcile those paths with
+`consumerInputs` in the composition and check all four hashes against the
+scene manifest. Keep the editable workbench catalogs separate.
+
+## Try a character edit
+
+Use a matching [published Studio executable](CatgirlsStudio/README.md#build-and-run).
+Run this from its extracted folder. Simulation uses no provider credentials.
+The fresh directories keep this exercise separate from the user's library.
+
+```powershell
+$run = Join-Path $env:TEMP ('catgirls-check-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $run | Out-Null
+./CatgirlsStudio.exe --simulate --data "$run/state" --out "$run/images"
+```
+
+1. With Iris and **Fixo** selected, change the expression. Check that the
+   prompt reflects it and that the outfit stays the same.
+2. Add a sentence to the prompt, then change the background. Check that the
+   warning appears and your sentence survives. Save a favorite.
+3. Use **Gerar imagem** in simulation. Reopen the result and compare its
+   prompt and selection with the JSON under the output folder. Restore
+   the favorite after a reset. This checks state and text round trips.
+   Visual consistency needs separate evidence.
+
+For automated coverage, add `--catalog-report "$run/report.json"` to the
+launch command in a fresh directory. Expect exit code 0 and `success: true`.
+The [catalog checker](CatgirlsStudio/docs/catalog.md) covers authored data.
+The **NPCs** and **Cenas 2.5** buttons are disabled at this checkpoint.
+
+## Replay a scene decision
+
+From the workspace root, use the [CLI local install](CatgirlsCLI/README.md#build-and-run)
+and the [tracked mirror test](CatgirlsCalibrator/tests/fixtures/weighted-pilot.json).
+This compares two frame formats for one draft. It requires no private gallery,
+generation service or graphical session.
+
+```powershell
+$cli = './CatgirlsCLI/build/weighted/bin/catgirl-scene25.exe'
+$catalog = './SDKs/CatgirlEngine/catalogs/2.5.2'
+$pilot = './CatgirlsCalibrator/tests/fixtures/weighted-pilot.json'
+& $cli --identity
+$case = (Get-Content -Raw $pilot | ConvertFrom-Json).fixture
+$check = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ('cgw-' + [guid]::NewGuid()))
+$draft = Join-Path $check 'draft.json'
+$request = Join-Path $check 'request.json'
+$case.draft | ConvertTo-Json -Depth 32 | Set-Content $draft -Encoding utf8NoBOM
+$case.request | ConvertTo-Json -Depth 32 | Set-Content $request -Encoding utf8NoBOM
+& $cli $catalog weighted-rank $draft $request
+```
+
+Look for `SAT` and read `ranking`. Portrait scores +0.75 and landscape
+scores −0.25. Both remain eligible. The `candidates` array lists the
+explanations and can appear in a different order. With only `alternatives`
+in the request, both scores are zero and landscape sorts first. A lock can
+exclude a choice completely. [The contract](CatgirlsEngine/docs/weighted-selection.md)
+explains why even `UNSAT` and `UNKNOWN` can exit successfully.
+
+To compare both clients, use a matching Calibrator build.
+Set `$cal` to its executable if your layout differs. Compare both Pixie
+IDs (`headerSdkId` and `runtime.sdkId`) with the baseline's `sdkId`.
+If either differs, the replay can still diagnose scene behavior, but the
+graphics build needs separate verification against the selected SDK.
+The [replay test](CatgirlsCalibrator/tests/WeightedReplay.py) checks the
+scene results, including seeded draws and rejected stale inputs.
+
+```powershell
+$cal = './CatgirlsCalibrator/build/build/explorer/CatgirlsCalibrator.exe'
+& $cal --identity
+python -B ./CatgirlsCalibrator/tests/WeightedReplay.py $cal $pilot $catalog `
+    ./SDKs/CatgirlEngine/0.2.0.0/manifest.json --cli $cli
+```
+
+Expect `"status": "passed"`. For a surprising count, compare the
+[search scope and limits](CatgirlsCalibrator/docs/configuration-search.md#model-and-counting-scope).
+Several raw choices can produce one effective outfit. A cutoff can leave
+only a lower bound. For a surprising score, use **Inspect** to trace the
+source ID and [Calibrate](CatgirlsCalibrator/docs/connection-review.md) to
+review the contributing preferences.
+
+## What to preserve
+
+- **Studio.** Back up `%AppData%\CatgirlStudio-2.5` and the actual image
+  folders. The default is `images` under that directory. Check
+  `image-output.json` for the selected and earlier locations. Keep original
+  PNGs, `manifests`, `thumbs`, `upscaled` and older adjacent JSON files
+  together. Test recovery on copies by opening a favorite and an edited image.
+- **Calibrator.** Preserve the `runtime25` folder beside the executable,
+  any [custom link file](CatgirlsCalibrator/docs/manual-links.md) and the
+  separate preferences file used in connection review. A manual annotation
+  does not automatically change a score.
+- **Access.** Keep personal images, prompts, settings, credentials and private
+  evidence out of Git. Live Studio generation reads `OpenAI_CatGirl_API`.
+  Each maintainer configures their own access if needed. Simulation and
+  prompt copying work without it.
 
 ## Investigate a difference across projects
 
