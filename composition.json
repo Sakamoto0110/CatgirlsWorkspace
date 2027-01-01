@@ -13,19 +13,19 @@
       "id": "catgirls-engine",
       "folder": "CatgirlsEngine",
       "repository": "https://github.com/Sakamoto0110/CatgirlsEngine.git",
-      "commit": "c324b751668e90b34140a6034d53beaa5c0076eb"
+      "commit": "4082b5934c36126c22f2384446750b039bd86e97"
     },
     {
       "id": "catgirls-calibrator",
       "folder": "CatgirlsCalibrator",
       "repository": "https://github.com/Sakamoto0110/CatgirlsCalibrator.git",
-      "commit": "d801f5e53a1611125a5f69f5eb44684cbdffd95d"
+      "commit": "dceef56f3d77d915726e584350a8d49c15a770cd"
     },
     {
       "id": "catgirls-studio",
       "folder": "CatgirlsStudio",
       "repository": "https://github.com/Sakamoto0110/CatgirlsStudio.git",
-      "commit": "9e8c36c6eef6f156d0da2319bf3efe7afc21ec11"
+      "commit": "c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3"
     }
   ],
   "dependencies": [
@@ -55,19 +55,19 @@
       "id": "graph-engine",
       "consumer": "catgirls-cli",
       "manifest": "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
-      "sha256": "e713f910c4761525fcf8f4e792416487ec252b0d75c307f821aad1d6310d07ed"
+      "sha256": "9c77cd7d022956ebd184037c45b2c17809f23c9eae60c160b1eef14403a24104"
     },
     {
       "id": "graph-engine",
       "consumer": "catgirls-calibrator",
       "manifest": "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
-      "sha256": "e713f910c4761525fcf8f4e792416487ec252b0d75c307f821aad1d6310d07ed"
+      "sha256": "9c77cd7d022956ebd184037c45b2c17809f23c9eae60c160b1eef14403a24104"
     },
     {
       "id": "graph-engine",
       "consumer": "catgirls-studio",
       "manifest": "SDKs/CatgirlEngine/0.2.0.0/manifest.json",
-      "sha256": "e713f910c4761525fcf8f4e792416487ec252b0d75c307f821aad1d6310d07ed"
+      "sha256": "9c77cd7d022956ebd184037c45b2c17809f23c9eae60c160b1eef14403a24104"
     },
     {
       "id": "scene-catalog",
@@ -83,9 +83,9 @@
     {
       "id": "engine-sdk",
       "consumer": "catgirls-calibrator",
-      "manifest": "SDKs/PixieEngine/0.6.0.0/4b08aa27-8388b311/sdk.json",
+      "manifest": "SDKs/PixieEngine/0.6.0.0/1db5853b-2024e298/sdk.json",
       "selector": "config/baseline.json",
-      "sha256": "8388b31122f193f7ddd7cf716b31967e5039987e8556f07f5fa52cacb2506bb5"
+      "sha256": "2024e2987c628fe870bc970704cccbd5043e2ee17e1a94c8c2ebcf90edd2b472"
     }
   ],
   "layout": "workspace-root"
