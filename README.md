@@ -2,6 +2,9 @@
 
 [Maintainer guide (PDF, 6 pages)](https://github.com/Sakamoto0110/CatgirlsWorkspace/blob/docs-pdf/Catgirls-Maintainer-Guide.pdf) · [How Violeta reached Lumen](#how-violeta-reached-lumen)
 
+The [MIT License](LICENSE) covers original work in the workspace and its four
+member projects. Third-party libraries, models and tools keep their own terms.
+
 Catgirls helps illustrators and game developers design an original adult
 human or feline character and reuse that design across portraits, wallpapers,
 mascots and game art. A creator can keep a face, body and outfit, try a new
@@ -33,10 +36,10 @@ points to the same guides in the four checkouts.
 
 | Project on GitHub | What it owns | Guide at the selected revision |
 | --- | --- | --- |
-| [CatgirlsStudio](https://github.com/Sakamoto0110/CatgirlsStudio) · C# / .NET 10 / WPF | Character sheet, outfit composition, editable prompts, batches and local gallery | [Why did a favorite restore a different outfit?](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md) |
-| [CatgirlsEngine](https://github.com/Sakamoto0110/CatgirlsEngine) · C++ | Native CatgirlEngine library, catalog rules, scene validation, search and scoring through the [public C API](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/include/CatgirlEngine/CatgirlEngine.h) | [Is a choice impossible, or just less likely?](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/README.md) |
-| [CatgirlsCLI](https://github.com/Sakamoto0110/CatgirlsCLI) · C++ | The `catgirl-scene25` executable translates files and commands into calls to that library and returns JSON | [Can I reproduce a decision without the desktop?](https://github.com/Sakamoto0110/CatgirlsCLI/blob/cdb645ee32c56ceb151e6fd63ab8cec9e839ad36/README.md) |
-| [CatgirlsCalibrator](https://github.com/Sakamoto0110/CatgirlsCalibrator) · C++ / PixieEngine | 3D inspection of the catalog graph, source tracing, configuration counts and preference review | [Which rule or connection explains the result?](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/README.md) |
+| [CatgirlsStudio](https://github.com/Sakamoto0110/CatgirlsStudio) · C# / .NET 10 / WPF | Character sheet, outfit composition, editable prompts, batches and local gallery | [Why did a favorite restore a different outfit?](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/README.md) |
+| [CatgirlsEngine](https://github.com/Sakamoto0110/CatgirlsEngine) · C++ | Native CatgirlEngine library, catalog rules, scene validation, search and scoring through the [public C API](https://github.com/Sakamoto0110/CatgirlsEngine/blob/44b925157957dd3b131b470a0862c4411f687c4e/include/CatgirlEngine/CatgirlEngine.h) | [Is a choice impossible, or just less likely?](https://github.com/Sakamoto0110/CatgirlsEngine/blob/44b925157957dd3b131b470a0862c4411f687c4e/README.md) |
+| [CatgirlsCLI](https://github.com/Sakamoto0110/CatgirlsCLI) · C++ | The `catgirl-scene25` executable translates files and commands into calls to that library and returns JSON | [Can I reproduce a decision without the desktop?](https://github.com/Sakamoto0110/CatgirlsCLI/blob/83c9598a451f3571766a029075b5d9fe178370ec/README.md) |
+| [CatgirlsCalibrator](https://github.com/Sakamoto0110/CatgirlsCalibrator) · C++ / PixieEngine | 3D inspection of the catalog graph, source tracing, configuration counts and preference review | [Which rule or connection explains the result?](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/README.md) |
 
 Studio and the two diagnostic tools use the Engine SDK. An ordinary Studio
 session runs without the CLI or Calibrator. PixieEngine draws Calibrator's
@@ -67,7 +70,8 @@ If the game loads the wrong outfit, follow
 Editing the illustration leaves the installed model unchanged. Lumen can run
 with the prepared assets while all Catgirls tools are closed.
 
-Build the [Lumen player](https://github.com/Sakamoto0110/Lumen#build-the-windows-player)
+Follow the [Lumen maintainer guide (PDF)](https://github.com/Sakamoto0110/Lumen/blob/main/docs/Lumen-Maintainer-Guide.pdf)
+to build the [Lumen player](https://github.com/Sakamoto0110/Lumen#build-the-windows-player)
 from its own checkout with Git LFS. Its public PixieEngine 0.8.0.0 package
 is separate from Calibrator's 0.6.0.0. Both builds use checked-in inputs.
 The private IRIS workshop is needed only for its original authoring process.
@@ -80,12 +84,12 @@ and its [maintainer guide](https://github.com/Sakamoto0110/PixieEngineWorkspace/
 1. **Select.** Studio opens Iris in v2.75. Presentation, species and the
    wardrobe pool answer different questions. For instance, choosing **All**
    under **Roupa** expands the available garments while keeping Iris's face
-   and body. [CatalogExpansion](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/src/CatgirlsStudio.Core/CatalogExpansion.cs)
-   assembles the profile. [Workbench](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/src/CatgirlsStudio.App/Workbench.cs)
+   and body. [CatalogExpansion](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/src/CatgirlsStudio.Core/CatalogExpansion.cs)
+   assembles the profile. [Workbench](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/src/CatgirlsStudio.App/Workbench.cs)
    keeps the selected IDs, locks and manual text.
-2. **Compose.** [OutfitEngine](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/src/CatgirlsStudio.Core/OutfitEngine.cs)
+2. **Compose.** [OutfitEngine](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/src/CatgirlsStudio.Core/OutfitEngine.cs)
    resolves layers and applicable garment properties.
-   [PromptEngine](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/src/CatgirlsStudio.Core/PromptEngine.cs)
+   [PromptEngine](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/src/CatgirlsStudio.Core/PromptEngine.cs)
    combines them with the character, pose, setting and framing. A hidden
    garment property can remain saved without appearing in the prompt.
 3. **Review.** Copying the prompt works locally. Field edits preserve a
@@ -95,8 +99,8 @@ and its [maintainer guide](https://github.com/Sakamoto0110/PixieEngineWorkspace/
    A failed load leaves the previous sheet usable.
 4. **Generate and revisit.** An explicit live request sends the prompt and
    any selected source image to OpenAI and can incur a charge.
-   [Generation](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/src/CatgirlsStudio.App/Studio/Generation.cs)
-   runs the job. [ImageStore](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/src/CatgirlsStudio.App/Studio/ImageStore.cs)
+   [Generation](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/src/CatgirlsStudio.App/Studio/Generation.cs)
+   runs the job. [ImageStore](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/src/CatgirlsStudio.App/Studio/ImageStore.cs)
    saves a PNG with JSON metadata so the user can reopen the selection,
    inspect the submitted text and trace edits to their source.
    Real-ESRGAN can upscale a copy locally.
@@ -105,9 +109,9 @@ and its [maintainer guide](https://github.com/Sakamoto0110/PixieEngineWorkspace/
 
 | Layer | Selected baseline | Consequence for maintenance |
 | --- | --- | --- |
-| [Studio workbench](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/docs/catalog.md#runtime-catalog-selection) | v1, v2, v2.5, v2.75, v2.9 and v3.0 under `data/catalogs` | Restore the profile before resolving option IDs. Iris starts in v2.75. The later profiles add adult illustration options. |
-| [Scene dataset](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/packaging/README.md#catalog-252) | Catalog 2.5.2, built from frozen scene inputs including Studio's `data/scenes/2.5` | Compare `catalogRef`, source digests and the graph digest. Adding a workbench option gives it no new graph edges. |
-| [Scoring](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/docs/weighted-scenes.md#workbench-checkpoint) | Optional v4 table of 2,394 general ratings for v2.5 and v2.75 | The workbench rolls sequentially. A seeded scene request ranks explicit alternatives. The two procedures can yield different results. |
+| [Studio workbench](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/docs/catalog.md#runtime-catalog-selection) | v1, v2, v2.5, v2.75, v2.9 and v3.0 under `data/catalogs` | Restore the profile before resolving option IDs. Iris starts in v2.75. The later profiles add adult illustration options. |
+| [Scene dataset](https://github.com/Sakamoto0110/CatgirlsEngine/blob/44b925157957dd3b131b470a0862c4411f687c4e/packaging/README.md#catalog-252) | Catalog 2.5.2, built from frozen scene inputs including Studio's `data/scenes/2.5` | Compare `catalogRef`, source digests and the graph digest. Adding a workbench option gives it no new graph edges. |
+| [Scoring](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/docs/weighted-scenes.md#workbench-checkpoint) | Optional v4 table of 2,394 general ratings for v2.5 and v2.75 | The workbench rolls sequentially. A seeded scene request ranks explicit alternatives. The two procedures can yield different results. |
 | [Native packages](composition.json) | CatgirlEngine 0.2.0.0, ABI 1. Calibrator also uses PixieEngine 0.6.0.0 | Check the loaded DLL and SDK identity. Two builds can carry the same version string. |
 
 ## Check an existing workspace
@@ -145,7 +149,7 @@ The first build uses GitHub, Microsoft's Visual Studio download service
 and NuGet. It needs no GitHub login, VAW installation, image account,
 private workshop, previous release folder or personal files. For just
 the desktop app, use the shorter
-[Studio-only build](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md#build-studio-from-a-fresh-clone).
+[Studio-only build](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/README.md#build-studio-from-a-fresh-clone).
 
 ```powershell
 git clone https://github.com/Sakamoto0110/CatgirlsWorkspace.git
@@ -155,7 +159,7 @@ Set-Location CatgirlsWorkspace
 
 Review the revision, pins and bootstrap script. `missing_sources` is expected
 here. Acquire the four commits with a 512 MiB source budget. Review the
-[build script](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tools/Build-Workspace.ps1)
+[build script](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/tools/Build-Workspace.ps1)
 before running it in a separate PowerShell process.
 
 ```powershell
@@ -183,15 +187,15 @@ identities before publishing Studio locally.
   supplies CatgirlEngine 0.2.0.0 and PixieEngine 0.6.0.0. The script verifies
   its SHA-256 and installs only the two SDKs. The workspace checks their
   contents against [composition.json](composition.json) and the
-  [Calibrator baseline](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/config/baseline.json).
+  [Calibrator baseline](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/config/baseline.json).
   Consumers use the pinned Engine DLL. The Engine source build has its
   own regression suite. A new DLL needs its own qualified SDK before adoption.
-- The [catalog generator](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/packaging/package_catalog.py)
+- The [catalog generator](https://github.com/Sakamoto0110/CatgirlsEngine/blob/44b925157957dd3b131b470a0862c4411f687c4e/packaging/package_catalog.py)
   compares the frozen Studio data in `data/scenes/2.5` and `data/scene25.json`
   with Calibrator's source copies. It rebuilds 2.5.2 and checks the graph
   digest before installing it beside the Engine SDK.
 - Pixie needs MSVC **19.51.36260.0**. The script retrieves Microsoft's
-  [pinned compiler packages](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tools/msvc-14.51.json)
+  [pinned compiler packages](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/tools/msvc-14.51.json)
   into `.local/github-build`. Ninja uses that compiler in this process.
   Visual Studio keeps its installed toolset.
 
@@ -234,7 +238,7 @@ build recipe. Keep generated outputs and private state out of Git.
 
 ## Try a character edit
 
-Open `CatgirlsStudio/publish` after the build, or use a matching [published Studio executable](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md#build-and-run).
+Open `CatgirlsStudio/publish` after the build, or use a matching [published Studio executable](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/README.md#build-and-run).
 Run this from its extracted folder. Simulation uses no provider credentials.
 The fresh directories keep this exercise separate from the user's library.
 
@@ -255,13 +259,13 @@ New-Item -ItemType Directory -Path $run | Out-Null
 
 For automated coverage, add `--catalog-report "$run/report.json"` to the
 launch command in a fresh directory. Expect exit code 0 and `success: true`.
-The [catalog checker](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/docs/catalog.md) covers authored data.
+The [catalog checker](https://github.com/Sakamoto0110/CatgirlsStudio/blob/1e54ad926d666ae678469c0e5e7d2f06f388d536/docs/catalog.md) covers authored data.
 The **NPCs** and **Cenas 2.5** buttons are disabled at this checkpoint.
 
 ## Replay a scene decision
 
-From the workspace root, use the [CLI](https://github.com/Sakamoto0110/CatgirlsCLI/blob/cdb645ee32c56ceb151e6fd63ab8cec9e839ad36/README.md#build-and-run)
-and the [tracked mirror test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tests/fixtures/weighted-pilot.json).
+From the workspace root, use the [CLI](https://github.com/Sakamoto0110/CatgirlsCLI/blob/83c9598a451f3571766a029075b5d9fe178370ec/README.md#build-and-run)
+and the [tracked mirror test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/tests/fixtures/weighted-pilot.json).
 This compares two frame formats for one draft. It requires no private gallery,
 generation service or graphical session.
 
@@ -283,7 +287,7 @@ Look for `SAT` and read `ranking`. Portrait scores +0.75 and landscape
 scores −0.25. Both remain eligible. The `candidates` array lists the
 explanations and can appear in a different order. With only `alternatives`
 in the request, both scores are zero and landscape sorts first. A lock can
-exclude a choice completely. [The contract](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/docs/weighted-selection.md)
+exclude a choice completely. [The contract](https://github.com/Sakamoto0110/CatgirlsEngine/blob/44b925157957dd3b131b470a0862c4411f687c4e/docs/weighted-selection.md)
 explains why even `UNSAT` and `UNKNOWN` can exit successfully.
 
 To compare both clients, use a matching Calibrator build.
@@ -291,7 +295,7 @@ Set `$cal` to its executable if your layout differs. Compare both Pixie
 IDs (`headerSdkId` and `runtime.sdkId`) with the baseline's `sdkId`.
 If either differs, the replay can still diagnose scene behavior, but the
 graphics build needs separate verification against the selected SDK.
-The [replay test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tests/WeightedReplay.py) checks the
+The [replay test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/tests/WeightedReplay.py) checks the
 scene results, including seeded draws and rejected stale inputs.
 
 ```powershell
@@ -302,10 +306,10 @@ python -B ./CatgirlsCalibrator/tests/WeightedReplay.py $cal $pilot $catalog `
 ```
 
 Expect `"status": "passed"`. For a surprising count, compare the
-[search scope and limits](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/docs/configuration-search.md#model-and-counting-scope).
+[search scope and limits](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/docs/configuration-search.md#model-and-counting-scope).
 Several raw choices can produce one effective outfit. A cutoff can leave
 only a lower bound. For a surprising score, use **Inspect** to trace the
-source ID and [Calibrate](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/docs/connection-review.md) to
+source ID and [Calibrate](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/docs/connection-review.md) to
 review the contributing preferences.
 
 ## What to preserve
@@ -316,7 +320,7 @@ review the contributing preferences.
   PNGs, `manifests`, `thumbs`, `upscaled` and older adjacent JSON files
   together. Test recovery on copies by opening a favorite and an edited image.
 - **Calibrator.** Preserve the `runtime25` folder beside the executable,
-  any [custom link file](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/docs/manual-links.md) and the
+  any [custom link file](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/94bc06b67bdfae56f8a30784a83ab5dc84ed1d0b/docs/manual-links.md) and the
   separate preferences file used in connection review. A manual annotation
   does not automatically change a score.
 - **Access.** Keep personal images, prompts, settings, credentials and private
