@@ -7,7 +7,7 @@
       "id": "catgirls-cli",
       "folder": "CatgirlsCLI",
       "repository": "https://github.com/Sakamoto0110/CatgirlsCLI.git",
-      "commit": "83169713f14c5f037044d60e5735c6551107c4aa"
+      "commit": "cdb645ee32c56ceb151e6fd63ab8cec9e839ad36"
     },
     {
       "id": "catgirls-engine",
@@ -19,7 +19,7 @@
       "id": "catgirls-calibrator",
       "folder": "CatgirlsCalibrator",
       "repository": "https://github.com/Sakamoto0110/CatgirlsCalibrator.git",
-      "commit": "dceef56f3d77d915726e584350a8d49c15a770cd"
+      "commit": "3be368f97659af42683aa10cbb4e1f9260e12d48"
     },
     {
       "id": "catgirls-studio",

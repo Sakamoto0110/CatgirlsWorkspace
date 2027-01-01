@@ -35,8 +35,8 @@ points to the same guides in the four checkouts.
 | --- | --- | --- |
 | [CatgirlsStudio](https://github.com/Sakamoto0110/CatgirlsStudio) · C# / .NET 10 / WPF | Character sheet, outfit composition, editable prompts, batches and local gallery | [Why did a favorite restore a different outfit?](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md) |
 | [CatgirlsEngine](https://github.com/Sakamoto0110/CatgirlsEngine) · C++ | Native CatgirlEngine library, catalog rules, scene validation, search and scoring through the [public C API](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/include/CatgirlEngine/CatgirlEngine.h) | [Is a choice impossible, or just less likely?](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/README.md) |
-| [CatgirlsCLI](https://github.com/Sakamoto0110/CatgirlsCLI) · C++ | The `catgirl-scene25` executable translates files and commands into calls to that library and returns JSON | [Can I reproduce a decision without the desktop?](https://github.com/Sakamoto0110/CatgirlsCLI/blob/83169713f14c5f037044d60e5735c6551107c4aa/README.md) |
-| [CatgirlsCalibrator](https://github.com/Sakamoto0110/CatgirlsCalibrator) · C++ / PixieEngine | 3D inspection of the catalog graph, source tracing, configuration counts and preference review | [Which rule or connection explains the result?](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/README.md) |
+| [CatgirlsCLI](https://github.com/Sakamoto0110/CatgirlsCLI) · C++ | The `catgirl-scene25` executable translates files and commands into calls to that library and returns JSON | [Can I reproduce a decision without the desktop?](https://github.com/Sakamoto0110/CatgirlsCLI/blob/cdb645ee32c56ceb151e6fd63ab8cec9e839ad36/README.md) |
+| [CatgirlsCalibrator](https://github.com/Sakamoto0110/CatgirlsCalibrator) · C++ / PixieEngine | 3D inspection of the catalog graph, source tracing, configuration counts and preference review | [Which rule or connection explains the result?](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/README.md) |
 
 Studio and the two diagnostic tools use the Engine SDK. An ordinary Studio
 session runs without the CLI or Calibrator. PixieEngine draws Calibrator's
@@ -66,6 +66,14 @@ If the game loads the wrong outfit, follow
 [Lumen's actor delivery checks](https://github.com/Sakamoto0110/Lumen/blob/main/docs/PROJECTS.md#actor-delivery).
 Editing the illustration leaves the installed model unchanged. Lumen can run
 with the prepared assets while all Catgirls tools are closed.
+
+Build the [Lumen player](https://github.com/Sakamoto0110/Lumen#build-the-windows-player)
+from its own checkout with Git LFS. Its public PixieEngine 0.8.0.0 package
+is separate from Calibrator's 0.6.0.0. Both builds use checked-in inputs.
+The private IRIS workshop is needed only for its original authoring process.
+For work on the renderer and editor, see the
+[Pixie workspace](https://github.com/Sakamoto0110/PixieEngineWorkspace)
+and its [maintainer guide](https://github.com/Sakamoto0110/PixieEngineWorkspace/blob/docs/maintainer-handover/Pixie-Maintainer-Handover.pdf).
 
 ### How a choice reaches an image
 
@@ -97,7 +105,7 @@ with the prepared assets while all Catgirls tools are closed.
 
 | Layer | Selected baseline | Consequence for maintenance |
 | --- | --- | --- |
-| [Studio workbench](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/docs/catalog.md#runtime-catalog-selection) | v1, v2, v2.5 and v2.75 under `data/catalogs` | Restore the profile before resolving option IDs. The v2.75 choices extend the v2.5 base. |
+| [Studio workbench](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/docs/catalog.md#runtime-catalog-selection) | v1, v2, v2.5, v2.75, v2.9 and v3.0 under `data/catalogs` | Restore the profile before resolving option IDs. Iris starts in v2.75. The later profiles add adult illustration options. |
 | [Scene dataset](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/packaging/README.md#catalog-252) | Catalog 2.5.2, built from frozen scene inputs including Studio's `data/scenes/2.5` | Compare `catalogRef`, source digests and the graph digest. Adding a workbench option gives it no new graph edges. |
 | [Scoring](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/docs/weighted-scenes.md#workbench-checkpoint) | Optional v4 table of 2,394 general ratings for v2.5 and v2.75 | The workbench rolls sequentially. A seeded scene request ranks explicit alternatives. The two procedures can yield different results. |
 | [Native packages](composition.json) | CatgirlEngine 0.2.0.0, ABI 1. Calibrator also uses PixieEngine 0.6.0.0 | Check the loaded DLL and SDK identity. Two builds can carry the same version string. |
@@ -127,55 +135,106 @@ The bootstrap checks the committed root files and requires clean members.
 
 ## Prepare a fresh clone
 
-Clone this repository directly into the desired workspace directory.
-Use Windows x64, PowerShell 7.5+, Git, Visual Studio 2026 with MSBuild and the
-x64 C++ and CMake components, CMake 4.2+, Python 3.11+ for the replay below
-and the .NET 10 SDK. Calibrator's interactive view requires OpenGL 4.5.
-Review the root commit and Bootstrap.ps1 before running it. No VAW installation
-is required. On an installed workspace use the VAW composition command.
+Use a short new path on Windows x64. Start in PowerShell 7.5 or later.
+Install Git, Python 3.11+ (`python.exe`), a stable .NET 10 SDK and Visual
+Studio 2026 with Desktop development with C++, CMake 4.2+, Ninja and
+Windows SDK **10.0.26100.0**. Pixie requires AVX2, FMA and F16C.
+The interactive Calibrator also needs an OpenGL 4.5 driver.
 
-1. Run `./Bootstrap.ps1` for offline inspection. Review Revision, Pins,
-   Members, Missing and Packages. Set `$revision` to the approved full
-   workspace commit. Check access to every required product commit.
-2. To fetch missing members, assign an approved positive byte budget to
-   `$budget` and run `./Bootstrap.ps1 -Action acquire -Revision $revision -SourceBytes $budget`.
-   Existing checkouts must be clean and match the pins. A retry reuses
-   completed members. Provision the listed SDKs separately.
-3. Run `$review = ./Bootstrap.ps1 -Action preview -Revision $revision`.
-   Inspect `$review`, its tools, dependencies, output files and sizes.
-4. After approval run `./Bootstrap.ps1 -Action prepare -Revision $revision -PlanId $review.PlanId`.
-   Record the returned OperationId. Run `./Bootstrap.ps1 -Action verify -Revision $revision`
-   and open the solution in Integration. To undo that operation, run
-   `./Bootstrap.ps1 -Action restore -OperationId $operationId` with the recorded ID.
+The first build uses GitHub, Microsoft's Visual Studio download service
+and NuGet. It needs no GitHub login, VAW installation, image account,
+private workshop, previous release folder or personal files. For just
+the desktop app, use the shorter
+[Studio-only build](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md#build-studio-from-a-fresh-clone).
 
-Keep the installation and all generated outputs private. Never force-add
-excluded files. Preparation does not authorize builds or publication.
+```powershell
+git clone https://github.com/Sakamoto0110/CatgirlsWorkspace.git
+Set-Location CatgirlsWorkspace
+./Bootstrap.ps1 -Action inspect
+```
 
-Build actions require separate authorization, a saved build recipe and
-an absolute CompositionBuildRoot under an approved output root.
+Review the revision, pins and bootstrap script. `missing_sources` is expected
+here. Acquire the four commits with a 512 MiB source budget. Review the
+[build script](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tools/Build-Workspace.ps1)
+before running it in a separate PowerShell process.
 
-Provision the exact files listed in the composition before previewing.
+```powershell
+$revision = git rev-parse HEAD
+./Bootstrap.ps1 -Action acquire -Revision $revision -SourceBytes 512MB
+pwsh -NoProfile -File ./CatgirlsCalibrator/tools/Build-Workspace.ps1 -Test
+```
 
-- Place the Engine SDK in `SDKs/CatgirlEngine/0.2.0.0` and the dataset
-  in `SDKs/CatgirlEngine/catalogs/2.5.2`.
-- [Calibrator's baseline](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/config/baseline.json) selects
-  `SDKs/PixieEngine/0.6.0.0/1db5853b-2024e298`. The folder suffix uses the
-  first eight characters of the SDK ID and the catalog SHA-256.
-- Build the CLI target before Calibrator. Open `CatgirlsWorkspace.slnx`
-  or its `.slnf` beside the generated native projects. Historical evidence
-  folders are unnecessary for this integration.
+The command compiles all four projects. Omit `-Test` for a shorter build.
+With tests enabled, expect the native suites to pass, the CLI and Calibrator
+to agree on the weighted pilot and the Studio catalog checker to finish
+without problems. The script checks the loaded Pixie and CatgirlEngine
+identities before publishing Studio locally.
 
-**If catalog packaging cannot find a file**, check the source layout first.
-The selected [packager](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/packaging/package_catalog.py) looks
-for all four Studio files directly under `data`. Studio keeps `scene25.json`
-there and the other three in `data/scenes/2.5`. Use the provisioned package
-for onboarding. Before regenerating it, reconcile those paths with
-`consumerInputs` in the composition and check all four hashes against the
-scene manifest. Keep the editable workbench catalogs separate.
+| Product | Release output relative to this workspace |
+| --- | --- |
+| Studio | `CatgirlsStudio/publish/CatgirlsStudio.exe` |
+| Engine | `CatgirlsEngine/build/github/Release/CatgirlEngine.dll` |
+| CLI | `CatgirlsCLI/build/github/bin/Release/catgirl-scene25.exe` |
+| Calibrator | `CatgirlsCalibrator/build/github/explorer/CatgirlsCalibrator.exe` |
+
+### Where the build inputs come from
+
+- The [public CI archive](https://github.com/Sakamoto0110/CatgirlsCalibrator/releases/tag/catgirls-ci-inputs-20261219-210c245ff4ca)
+  supplies CatgirlEngine 0.2.0.0 and PixieEngine 0.6.0.0. The script verifies
+  its SHA-256 and installs only the two SDKs. The workspace checks their
+  contents against [composition.json](composition.json) and the
+  [Calibrator baseline](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/config/baseline.json).
+  Consumers use the pinned Engine DLL. The Engine source build has its
+  own regression suite. A new DLL needs its own qualified SDK before adoption.
+- The [catalog generator](https://github.com/Sakamoto0110/CatgirlsEngine/blob/4082b5934c36126c22f2384446750b039bd86e97/packaging/package_catalog.py)
+  compares the frozen Studio data in `data/scenes/2.5` and `data/scene25.json`
+  with Calibrator's source copies. It rebuilds 2.5.2 and checks the graph
+  digest before installing it beside the Engine SDK.
+- Pixie needs MSVC **19.51.36260.0**. The script retrieves Microsoft's
+  [pinned compiler packages](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tools/msvc-14.51.json)
+  into `.local/github-build`. Ninja uses that compiler in this process.
+  Visual Studio keeps its installed toolset.
+
+**If a check fails**, read the first failing path. A previous SDK with the
+same version may have different bytes. Keep existing work intact and try
+a new clone. For a missing Windows SDK, install the exact component above
+in Visual Studio Installer. A retry reuses verified downloads. Run the
+bootstrap and initial build on clean, pinned checkouts. Once you start
+editing a member, rebuild it directly with `cmake --build <member>/build/github
+--config Release` in the matching toolchain or `dotnet build -c Release`
+from Studio. Keep the member histories separate.
+
+### Optional Visual Studio solution
+
+For a standalone clone, use `-InputsOnly` instead of `-Test` to stop after
+provisioning and verification. After either route, use the original
+bootstrap to inspect the generated solution plan. Keep the same
+`$revision` as above.
+
+```powershell
+$review = ./Bootstrap.ps1 -Action preview -Revision $revision
+$review
+```
+
+After reviewing the plan, run the following commands. Keep the returned
+operation ID if you want to restore the previous solution.
+
+```powershell
+$prepared = ./Bootstrap.ps1 -Action prepare -Revision $revision -PlanId $review.PlanId
+$prepared.OperationId
+./Bootstrap.ps1 -Action verify -Revision $revision
+```
+
+Use the solution for navigation. Its native projects select Visual Studio's
+default compiler. Use the standalone script above to build against the
+exact Pixie toolchain. To undo solution preparation, run
+`./Bootstrap.ps1 -Action restore -OperationId $prepared.OperationId`.
+For an existing VAW installation, use its composition command and approved
+build recipe. Keep generated outputs and private state out of Git.
 
 ## Try a character edit
 
-Use a matching [published Studio executable](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md#build-and-run).
+Open `CatgirlsStudio/publish` after the build, or use a matching [published Studio executable](https://github.com/Sakamoto0110/CatgirlsStudio/blob/c1b5c87fc0838e56957a6dee2f65dfd908a1f5f3/README.md#build-and-run).
 Run this from its extracted folder. Simulation uses no provider credentials.
 The fresh directories keep this exercise separate from the user's library.
 
@@ -201,13 +260,13 @@ The **NPCs** and **Cenas 2.5** buttons are disabled at this checkpoint.
 
 ## Replay a scene decision
 
-From the workspace root, use the [CLI local install](https://github.com/Sakamoto0110/CatgirlsCLI/blob/83169713f14c5f037044d60e5735c6551107c4aa/README.md#build-and-run)
-and the [tracked mirror test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/tests/fixtures/weighted-pilot.json).
+From the workspace root, use the [CLI](https://github.com/Sakamoto0110/CatgirlsCLI/blob/cdb645ee32c56ceb151e6fd63ab8cec9e839ad36/README.md#build-and-run)
+and the [tracked mirror test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tests/fixtures/weighted-pilot.json).
 This compares two frame formats for one draft. It requires no private gallery,
 generation service or graphical session.
 
 ```powershell
-$cli = './CatgirlsCLI/build/weighted/bin/catgirl-scene25.exe'
+$cli = './CatgirlsCLI/build/github/bin/Release/catgirl-scene25.exe'
 $catalog = './SDKs/CatgirlEngine/catalogs/2.5.2'
 $pilot = './CatgirlsCalibrator/tests/fixtures/weighted-pilot.json'
 & $cli --identity
@@ -232,21 +291,21 @@ Set `$cal` to its executable if your layout differs. Compare both Pixie
 IDs (`headerSdkId` and `runtime.sdkId`) with the baseline's `sdkId`.
 If either differs, the replay can still diagnose scene behavior, but the
 graphics build needs separate verification against the selected SDK.
-The [replay test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/tests/WeightedReplay.py) checks the
+The [replay test](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/tests/WeightedReplay.py) checks the
 scene results, including seeded draws and rejected stale inputs.
 
 ```powershell
-$cal = './CatgirlsCalibrator/build/build/explorer/CatgirlsCalibrator.exe'
+$cal = './CatgirlsCalibrator/build/github/explorer/CatgirlsCalibrator.exe'
 & $cal --identity
 python -B ./CatgirlsCalibrator/tests/WeightedReplay.py $cal $pilot $catalog `
     ./SDKs/CatgirlEngine/0.2.0.0/manifest.json --cli $cli
 ```
 
 Expect `"status": "passed"`. For a surprising count, compare the
-[search scope and limits](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/docs/configuration-search.md#model-and-counting-scope).
+[search scope and limits](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/docs/configuration-search.md#model-and-counting-scope).
 Several raw choices can produce one effective outfit. A cutoff can leave
 only a lower bound. For a surprising score, use **Inspect** to trace the
-source ID and [Calibrate](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/docs/connection-review.md) to
+source ID and [Calibrate](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/docs/connection-review.md) to
 review the contributing preferences.
 
 ## What to preserve
@@ -257,7 +316,7 @@ review the contributing preferences.
   PNGs, `manifests`, `thumbs`, `upscaled` and older adjacent JSON files
   together. Test recovery on copies by opening a favorite and an edited image.
 - **Calibrator.** Preserve the `runtime25` folder beside the executable,
-  any [custom link file](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/dceef56f3d77d915726e584350a8d49c15a770cd/docs/manual-links.md) and the
+  any [custom link file](https://github.com/Sakamoto0110/CatgirlsCalibrator/blob/3be368f97659af42683aa10cbb4e1f9260e12d48/docs/manual-links.md) and the
   separate preferences file used in connection review. A manual annotation
   does not automatically change a score.
 - **Access.** Keep personal images, prompts, settings, credentials and private
